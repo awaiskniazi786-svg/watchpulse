@@ -198,9 +198,16 @@
     var saved = null;
     try { saved = localStorage.getItem('wp_cookie_consent'); } catch (_) {}
     if (!saved) {
-      setTimeout(function () {
+      var shown = false;
+      var revealBanner = function () {
+        if (shown) return;
+        shown = true;
         if (!hasGoogleCmp()) banner.classList.remove('hidden');
-      }, 1400);
+      };
+      ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
+        window.addEventListener(evt, revealBanner, { once: true, passive: true });
+      });
+      setTimeout(revealBanner, 4500);
     }
 
     document.querySelectorAll('[data-privacy-settings]').forEach(function (el) {

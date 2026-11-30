@@ -23,10 +23,13 @@
     })();
     gtag('js', new Date());
   </script>
-  <!-- Google Tag Manager / Analytics -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTPLM5VB"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="stylesheet" href="/style.css?v=20261130b">
+  <link rel="preload" href="/data/curated-catalog.json?v=20261122f" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
   <title>WatchPulse: 30-Second Mood-Based Movie &amp; TV Finder, Trailers &amp; Streaming Guide</title>
   <meta name="application-name" content="WatchPulse">
   <meta name="apple-mobile-web-app-title" content="WatchPulse">
@@ -168,13 +171,10 @@
   }
   </script>
 
-  <!-- Google AdSense -->
+  <!-- Google Tag Manager / Analytics & AdSense -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTPLM5VB"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5022914500809430"
     crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="/style.css?v=20261128o">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 </head>
 
 <body>
@@ -239,7 +239,7 @@
         </div>
         <h1 class="focus-h1">Stop scrolling. Find something <span class="focus-h1-accent">worth watching.</span></h1>
         <p class="focus-step-meta" id="heroStepMeta">Step 1 of 4 &middot; Choose your company</p>
-        <div class="focus-progress-4" id="heroProgressBar" role="tablist" aria-label="Finder progress">
+        <div class="focus-progress-4" id="heroProgressBar" role="group" aria-label="Finder progress">
           <button type="button" class="focus-progress-item active" data-goto-step="1">
             <span class="focus-progress-seg active"></span>
             <span class="focus-progress-label">1. Company</span>
@@ -415,7 +415,7 @@
       <div class="cinema-command-bar">
         <div class="cinema-bar-left">
           <h2 id="gridTitle" class="section-title">Trending Movies</h2>
-          <div class="media-type-toggle" id="mediaTypeToggle" role="tablist" aria-label="Content format">
+          <div class="media-type-toggle" id="mediaTypeToggle" role="group" aria-label="Content format">
             <button type="button" class="media-type-btn active" data-type="movie"><span class="mt-desktop-label">Curated movies</span><span class="mt-mobile-label">Movies</span></button>
             <button type="button" class="media-type-btn" data-type="tv">Live TV series</button>
           </div>
@@ -1171,8 +1171,8 @@
     </button>
   </nav>
 
-  <script src="/consent-ui.js?v=20261130a" defer></script>
-  <script src="/app.js?v=20261130a"></script>
+  <script src="/consent-ui.js?v=20261130b" defer></script>
+  <script src="/app.js?v=20261130b"></script>
 </body>
 
 </html>

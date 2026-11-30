@@ -3726,7 +3726,11 @@ async function initApp() {
     if (els.languageSelect) els.languageSelect.value = urlLang;
   }
 
-  await Promise.allSettled([loadCuratedMovies(), loadTvCatalog(false)]);
+  if (state.mediaType === 'tv') {
+    await Promise.allSettled([loadTvCatalog(false), loadCuratedMovies()]);
+  } else {
+    await loadCuratedMovies().catch(() => {});
+  }
 
   if (params.get('watchlist') === '1') {
     state.showingWatchlist = true;
@@ -3743,8 +3747,11 @@ async function initApp() {
     applyLocalFiltersAndRender();
   }
 
-  // Auto-sync live daily global & multi-language trending movies in background
-  syncLiveTrendingMovies();
+  // Defer background TV pre-cache & live daily trending sync until after initial paint
+  setTimeout(() => {
+    if (state.mediaType !== 'tv') loadTvCatalog(false).catch(() => {});
+    syncLiveTrendingMovies();
+  }, 1400);
   initScrollRevealAnimations();
 }
 
@@ -3800,12 +3807,15 @@ function initScrollRevealAnimations() {
   }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
 
   const vh = window.innerHeight || 900;
+  const toReveal = [];
   targets.forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top > vh * 0.94) {
-      el.classList.add('reveal-on-scroll');
-      observer.observe(el);
+    if (el.getBoundingClientRect().top > vh * 0.94) {
+      toReveal.push(el);
     }
+  });
+  toReveal.forEach(el => {
+    el.classList.add('reveal-on-scroll');
+    observer.observe(el);
   });
 }
 

@@ -640,13 +640,18 @@ function renderEditorialPosterFallbackHtml(item) {
 }
 
 function renderPosterArtHtml(item) {
-  const thumb = getThumbUrlForItem(item) || item.poster || '';
-  const hasTrailer = Boolean(getTrailerIdForItem(item));
+  const tid = getTrailerIdForItem(item);
+  const rawThumb = getThumbUrlForItem(item) || item.poster || '';
+  const thumb = (tid && (!rawThumb || rawThumb.includes('i.ytimg.com')))
+    ? getYtThumbUrl(tid, 'mqdefault')
+    : rawThumb;
+  const isYtThumb = thumb.includes('i.ytimg.com');
+  const hasTrailer = Boolean(tid);
   if (thumb) {
     return `
       <div class="curated-thumb-card">
-        <img src="${escapeHtml(thumb)}" alt="" class="curated-thumb-backdrop" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer">
-        <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)} preview" class="curated-thumb-img" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        ${isYtThumb ? '' : `<img src="${escapeHtml(thumb)}" alt="" class="curated-thumb-backdrop" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer">`}
+        <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.title)} preview" class="curated-thumb-img" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <div class="curated-thumb-scrim"></div>
         ${hasTrailer ? `
           <div class="curated-thumb-play" aria-hidden="true">
@@ -1277,9 +1282,13 @@ function observeMovieCardsWave(gridEl) {
   }
 
   const vh = window.innerHeight || 900;
-  cards.forEach(card => {
-    const rect = card.getBoundingClientRect();
-    if (rect.top < vh * 0.96) {
+  // Batch all layout reads first, then mutate classes to prevent forced reflow
+  const states = cards.map(card => ({
+    card,
+    inView: card.getBoundingClientRect().top < vh * 0.96
+  }));
+  states.forEach(({ card, inView }) => {
+    if (inView) {
       card.classList.add('card-wave-in');
     } else {
       card.classList.add('card-wave-ready');

@@ -177,12 +177,15 @@
     }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
 
     var vh = window.innerHeight || 900;
+    var toObserve = [];
     targets.forEach(function (el) {
-      var rect = el.getBoundingClientRect();
-      if (rect.top > vh * 0.94) {
-        el.classList.add('reveal-on-scroll');
-        observer.observe(el);
+      if (el.getBoundingClientRect().top > vh * 0.94) {
+        toObserve.push(el);
       }
+    });
+    toObserve.forEach(function (el) {
+      el.classList.add('reveal-on-scroll');
+      observer.observe(el);
     });
   }
 

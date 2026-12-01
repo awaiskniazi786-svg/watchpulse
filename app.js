@@ -3566,6 +3566,14 @@ function setupEventListeners() {
       document.body.style.overflow = '';
     });
   }
+  if (els.quizModal) {
+    els.quizModal.addEventListener('click', (e) => {
+      if (e.target === els.quizModal) {
+        els.quizModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+  }
   setupQuizOptionGroup(els.quizMoodOptions);
   setupQuizOptionGroup(els.quizRuntimeOptions);
   setupQuizOptionGroup(els.quizFormatOptions);

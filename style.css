@@ -5251,9 +5251,14 @@ html[data-theme="light"] .focus-guide-card:hover {
   background-clip: padding-box;
   isolation: isolate;
 }
+html[data-theme="light"] .modal-backdrop {
+  background: rgba(24, 21, 38, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
 html[data-theme="light"] .quiz-card {
-  border: none;
-  box-shadow: 0 24px 60px rgba(10, 8, 20, 0.35);
+  border: 1px solid rgba(19, 17, 28, 0.08);
+  box-shadow: 0 20px 50px rgba(19, 17, 28, 0.18);
 }
 .movie-card.card-wave-ready {
   opacity: 0;

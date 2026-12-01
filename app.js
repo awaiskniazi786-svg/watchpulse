@@ -3185,16 +3185,20 @@ function setupEventListeners() {
       }
 
       resultsWrap.innerHTML = batch.map(it => {
-        const thumb = getThumbUrlForItem(it) || it.poster || '';
+        const tid = getTrailerIdForItem(it);
+        const rawThumb = getThumbUrlForItem(it) || it.poster || '';
+        const thumb = (tid && (!rawThumb || rawThumb.includes('i.ytimg.com')))
+          ? getYtThumbUrl(tid, 'mqdefault')
+          : rawThumb;
         const rNum = Number(it.rating);
         const rText = (!Number.isNaN(rNum) && rNum > 0) ? `\u2605 ${rNum.toFixed(1)}` : 'Pick';
         const rtText = it.runtime ? (it.media_type === 'tv' ? `~${it.runtime}m/ep` : `${it.runtime}m`) : (it.year || '');
         const metaLine = [it.year, rtText, (it.genres && it.genres[0]) || ''].filter(Boolean).join(' \u00b7 ');
-        const hasTid = Boolean(getTrailerIdForItem(it));
+        const hasTid = Boolean(tid);
         return `
           <article class="hero-match-card" data-hero-match-id="${escapeHtml(it.id)}" tabindex="0" role="button">
             <div class="hero-match-thumb-wrap">
-              ${thumb ? `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(it.title)}" class="hero-match-thumb" loading="lazy" referrerpolicy="no-referrer">` : ''}
+              ${thumb ? `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(it.title)}" class="hero-match-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : renderEditorialPosterFallbackHtml(it)}
               <span class="hero-match-rating">${escapeHtml(rText)}</span>
             </div>
             <div class="hero-match-body">
@@ -3210,15 +3214,28 @@ function setupEventListeners() {
       }).join('');
 
       resultsWrap.querySelectorAll('[data-hero-match-id]').forEach(card => {
+        const imgEl = card.querySelector('.hero-match-thumb');
+        const foundItem = batch.find(x => x.id === card.dataset.heroMatchId);
+        if (imgEl && foundItem) {
+          const replaceWithFallback = () => {
+            const wrap = imgEl.closest('.hero-match-thumb-wrap');
+            if (wrap && imgEl.parentNode) {
+              imgEl.outerHTML = renderEditorialPosterFallbackHtml(foundItem);
+            }
+          };
+          imgEl.addEventListener('error', replaceWithFallback);
+          imgEl.addEventListener('load', () => {
+            if (imgEl.naturalWidth > 0 && imgEl.naturalWidth <= 120) replaceWithFallback();
+          });
+        }
         card.addEventListener('click', (e) => {
           const tBtn = e.target.closest('[data-hero-match-trailer]');
-          const found = batch.find(x => x.id === card.dataset.heroMatchId);
-          if (!found) return;
+          if (!foundItem) return;
           if (tBtn) {
             e.stopPropagation();
-            openTrailerForItem(found);
+            openTrailerForItem(foundItem);
           } else {
-            openMovieModal(found);
+            openMovieModal(foundItem);
           }
         });
       });

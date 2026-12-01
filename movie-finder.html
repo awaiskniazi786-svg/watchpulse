@@ -646,7 +646,7 @@
         if (!res.ok) throw new Error('Unable to load curated catalog');
         const raw = await res.json();
         state.movies = (Array.isArray(raw) ? raw : []).map(function (m) {
-          const thumb = m.poster || (m.trailer_id ? 'https://i.ytimg.com/vi/' + encodeURIComponent(m.trailer_id) + '/maxresdefault.jpg' : '');
+          const thumb = m.poster || (m.trailer_id ? 'https://i.ytimg.com/vi/' + encodeURIComponent(m.trailer_id) + '/mqdefault.jpg' : '');
           return {
             id: m.id,
             media_type: 'movie',

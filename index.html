@@ -25,7 +25,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <link rel="stylesheet" href="/style.css?v=20261214a">
+  <link rel="stylesheet" href="/style.css?v=20261214b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
@@ -670,6 +670,23 @@
         <span><strong>Private Local Watchlist:</strong> Your saved titles and "Watched" statuses are stored locally in your browser (<code>localStorage</code>) — no sign-in required.</span>
       </div>
 
+      <div id="searchScannerBar" class="search-scanner-bar hidden" role="status" aria-live="polite">
+        <div class="search-scanner-beam" aria-hidden="true"></div>
+        <div class="search-scanner-left">
+          <span class="search-scanner-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <div class="search-scanner-copy">
+            <span id="searchScannerTitle" class="search-scanner-title">Scanning WatchPulse...</span>
+            <span id="searchScannerSub" class="search-scanner-sub">Checking curated catalog, TVmaze &amp; Wikipedia</span>
+          </div>
+        </div>
+        <button type="button" id="searchScannerClearBtn" class="search-scanner-clear" aria-label="Clear search">&times;</button>
+      </div>
+
       <div id="searchResultTabs" class="search-result-tabs hidden" role="tablist" aria-label="Filter search results"></div>
 
       <div id="moviesGrid" class="movies-grid">
@@ -677,7 +694,7 @@
         <noscript>
           <div class="editorial-review-block" style="grid-column: 1 / -1;">
             <h3>WatchPulse Curated Film Highlights (197 Titles)</h3>
-            <p>Enable JavaScript for interactive filtering, live TVmaze series, and instant trailer playback, or browse our static <a href="/guides" class="highlight-link">25 Editorial Guides &amp; 3 Reviews</a> covering <em>Dune: Part Two</em>, <em>Oppenheimer</em>, <em>Interstellar</em>, <em>Arrival</em>, <em>The Prestige</em>, <em>Knives Out</em>, <em>Parasite</em>, <em>A Quiet Place</em>, <em>Heat</em>, and <em>Severance</em>.</p>
+            <p>Enable JavaScript for interactive filtering, live TVmaze series, and instant trailer playback, or browse our static <a href="/guides" class="highlight-link">29 Editorial Guides &amp; 3 Reviews</a> covering <em>Dune: Part Two</em>, <em>Oppenheimer</em>, <em>Interstellar</em>, <em>Arrival</em>, <em>The Prestige</em>, <em>Knives Out</em>, <em>Parasite</em>, <em>A Quiet Place</em>, <em>Heat</em>, and <em>Severance</em>.</p>
           </div>
         </noscript>
       </div>
@@ -1192,7 +1209,7 @@
   </nav>
 
   <script src="/consent-ui.js?v=20261130c" defer></script>
-  <script src="/app.js?v=20261201b" defer></script>
+  <script src="/app.js?v=20261214a" defer></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PTPLM5VB"></script>
 </body>
 

@@ -145,7 +145,8 @@ const state = {
   discoverOffsets: {},
   autoFilledKeys: {},
   isLoadingMore: false,
-  liveTrendingSynced: false
+  liveTrendingSynced: false,
+  searchRequestSeq: 0
 };
 
 const els = {
@@ -154,6 +155,10 @@ const els = {
   voiceSearchBtn: document.getElementById('voiceSearchBtn'),
   clearSearchBtn: document.getElementById('clearSearchBtn'),
   searchDropdown: document.getElementById('searchDropdown'),
+  searchScannerBar: document.getElementById('searchScannerBar'),
+  searchScannerTitle: document.getElementById('searchScannerTitle'),
+  searchScannerSub: document.getElementById('searchScannerSub'),
+  searchScannerClearBtn: document.getElementById('searchScannerClearBtn'),
   quizNavBtn: document.getElementById('quizNavBtn'),
   surpriseNavBtn: document.getElementById('surpriseNavBtn'),
   compassQuickPickBtn: document.getElementById('compassQuickPickBtn'),
@@ -1955,7 +1960,41 @@ function smoothScrollToTarget(targetEl, topOffset = 84) {
   }, 60);
 }
 
-async function searchTitlesLive(query, scrollToGrid = false) {
+function updateSearchScannerUI(mode, query = '', count = 0, fromGuide = false) {
+  if (!els.searchScannerBar) return;
+  if (mode === 'hidden' || !query) {
+    els.searchScannerBar.classList.add('hidden');
+    els.searchScannerBar.classList.remove('is-scanning');
+    return;
+  }
+  els.searchScannerBar.classList.remove('hidden');
+  if (mode === 'scanning') {
+    els.searchScannerBar.classList.add('is-scanning');
+    if (els.searchScannerTitle) els.searchScannerTitle.textContent = `Searching for "${query}"...`;
+    if (els.searchScannerSub) {
+      els.searchScannerSub.textContent = fromGuide
+        ? 'Loading your pick from the editorial guide...'
+        : 'Scanning curated catalog, TVmaze & Wikipedia...';
+    }
+  } else {
+    els.searchScannerBar.classList.remove('is-scanning');
+    if (els.searchScannerTitle) {
+      els.searchScannerTitle.textContent = count
+        ? `Found ${count} ${count === 1 ? 'match' : 'matches'} for "${query}"`
+        : `No exact matches for "${query}"`;
+    }
+    if (els.searchScannerSub) {
+      els.searchScannerSub.textContent = count
+        ? (fromGuide
+            ? 'Opened from editorial guide — tap any card below for cast & official trailer'
+            : 'Showing top matches below — tap any card for cast & official trailer')
+        : 'Try a shorter title, director name, or switch between Movies & TV';
+    }
+  }
+}
+
+async function searchTitlesLive(query, scrollToGrid = false, fromGuide = false) {
+  const reqId = ++state.searchRequestSeq;
   state.searchQuery = query.trim();
   state.searchFilterTab = 'all';
   state.showingWatchlist = false;
@@ -1963,11 +2002,13 @@ async function searchTitlesLive(query, scrollToGrid = false) {
 
   if (!state.searchQuery) {
     state.lastSearchResults = [];
+    updateSearchScannerUI('hidden');
     if (els.searchResultTabs) els.searchResultTabs.classList.add('hidden');
     applyLocalFiltersAndRender();
     return;
   }
 
+  updateSearchScannerUI('scanning', state.searchQuery, 0, fromGuide);
   showLoadingGrid();
   if (els.loadMoreBtn) els.loadMoreBtn.classList.add('hidden');
   if (els.infiniteLoadWrap) els.infiniteLoadWrap.classList.add('hidden');
@@ -2080,7 +2121,9 @@ async function searchTitlesLive(query, scrollToGrid = false) {
   };
   const combined = allCombined.sort((a, b) => scoreItem(b) - scoreItem(a));
 
+  if (reqId !== state.searchRequestSeq) return;
   state.lastSearchResults = combined;
+  updateSearchScannerUI('ready', state.searchQuery, combined.length, fromGuide);
   renderSearchResultTabs();
   renderMoviesGrid(combined);
   if (combined.length) renderHero(combined[0]);
@@ -2979,7 +3022,11 @@ function setupEventListeners() {
         searchTitlesLive('', false);
         return;
       }
-      searchTimer = setTimeout(() => searchTitlesLive(val, false), 260);
+      searchTimer = setTimeout(() => {
+        const shouldScroll = val.length >= 2;
+        if (shouldScroll && els.searchDropdown) els.searchDropdown.classList.add('hidden');
+        searchTitlesLive(val, shouldScroll, false);
+      }, 340);
     });
     els.searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
@@ -2987,7 +3034,7 @@ function setupEventListeners() {
         clearTimeout(searchTimer);
         if (els.searchDropdown) els.searchDropdown.classList.add('hidden');
         els.searchInput.blur();
-        searchTitlesLive(els.searchInput.value.trim(), true);
+        searchTitlesLive(els.searchInput.value.trim(), true, false);
       }
     });
     els.searchInput.addEventListener('focus', () => {
@@ -3002,13 +3049,18 @@ function setupEventListeners() {
     }
   });
 
+  const resetLiveSearch = () => {
+    if (els.searchInput) els.searchInput.value = '';
+    if (els.clearSearchBtn) els.clearSearchBtn.classList.add('hidden');
+    if (els.searchDropdown) els.searchDropdown.classList.add('hidden');
+    updateSearchScannerUI('hidden');
+    searchTitlesLive('', false, false);
+  };
   if (els.clearSearchBtn) {
-    els.clearSearchBtn.addEventListener('click', () => {
-      els.searchInput.value = '';
-      els.clearSearchBtn.classList.add('hidden');
-      if (els.searchDropdown) els.searchDropdown.classList.add('hidden');
-      searchTitlesLive('', false);
-    });
+    els.clearSearchBtn.addEventListener('click', resetLiveSearch);
+  }
+  if (els.searchScannerClearBtn) {
+    els.searchScannerClearBtn.addEventListener('click', resetLiveSearch);
   }
 
   if (els.mediaTypeToggle) {
@@ -3021,6 +3073,7 @@ function setupEventListeners() {
         if (els.searchInput) els.searchInput.value = '';
         if (els.clearSearchBtn) els.clearSearchBtn.classList.add('hidden');
         if (els.searchResultTabs) els.searchResultTabs.classList.add('hidden');
+        updateSearchScannerUI('hidden');
         setMediaTypeUI(nextType);
         if (nextType === 'tv' && !state.tvShowsCache.length) {
           await loadTvCatalog(false);
@@ -3767,7 +3820,7 @@ async function initApp() {
   } else if (urlQuery) {
     if (els.searchInput) els.searchInput.value = urlQuery;
     if (els.clearSearchBtn) els.clearSearchBtn.classList.remove('hidden');
-    await searchTitlesLive(urlQuery, false);
+    await searchTitlesLive(urlQuery, true, true);
   } else {
     applyLocalFiltersAndRender();
   }

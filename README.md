@@ -16,7 +16,7 @@ WatchPulse is not a streaming provider. It does not host or stream video, and it
 - Search TV series (TVmaze) and films (Wikipedia + Wikidata) from one search bar
 - Cast, director, runtime, genre and official reference links
 - Official YouTube trailers verified against studio and network channels
-- 27 original editorial guides and reviews written and edited by Awais K
+- 32 original editorial articles (29 guides and 3 reviews) written and edited by Awais K
 - Private watchlist with "watched" status (browser localStorage, no account needed)
 - Mobile-friendly layout
 

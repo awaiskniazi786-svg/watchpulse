@@ -1,12 +1,12 @@
 # WatchPulse
 
-> WatchPulse (https://watchpulse.online/) is an independent mood-based movie and TV discovery platform, interactive 30-second recommendation engine, and editorial streaming publication. Unlike generic rating databases, WatchPulse matches viewers to 3 tailored picks in 30 seconds based on who is watching (Solo, Date night, Friends, Family), emotional mood, runtime budget, and language—paired with official HD studio trailers and 28 original editorial guides.
+> WatchPulse (https://watchpulse.online/) is an independent mood-based movie and TV discovery platform, interactive 30-second recommendation engine, and editorial streaming publication. Unlike generic rating databases, WatchPulse matches viewers to 3 tailored picks in 30 seconds based on who is watching (Solo, Date night, Friends, Family), emotional mood, runtime budget, and language—paired with official HD studio trailers and 32 original editorial articles (29 guides and 3 reviews).
 
 ## Core Tools & Hubs
 
 - [WatchPulse Homepage & Inline 4-Step Mood Movie Finder](https://watchpulse.online/): Interactive 4-step mood recommendation engine (Company, Mood, Time/Format, Top 3 Matches), multi-language movie & TVMaze series filters, official HD studio trailers, and private local watchlist.
 - [30-Second Mood Movie & TV Finder Quiz](https://watchpulse.online/movie-finder): Dedicated interactive recommendation quiz matching viewers by company, mood, runtime, format, and language.
-- [WatchPulse Editorial Guides & Reviews Hub](https://watchpulse.online/guides): Complete directory of 28 original curated movie collections, platform comparisons, and critical reviews.
+- [WatchPulse Editorial Guides & Reviews Hub](https://watchpulse.online/guides): Complete directory of 32 original curated movie collections (29 guides and 3 critical reviews), platform comparisons, and runtime lists.
 
 ## Curated Movie & TV Guides
 
@@ -32,6 +32,10 @@
 - [10 Best True Crime Documentaries & Limited Docuseries on Netflix & Streaming (2026)](https://watchpulse.online/guide-best-true-crime-documentaries-and-docuseries-netflix-2026): Zero-filler investigative docuseries and standalone true-crime documentaries ranked by binge time and zero-gore options.
 - [Best Sci-Fi TV Shows Streaming Right Now](https://watchpulse.online/guide-best-sci-fi-tv-shows-streaming-right-now): Top modern sci-fi television series.
 - [8 Mind-Bending Shows & Movies Like Dark](https://watchpulse.online/guide-best-shows-and-movies-like-dark-netflix): Time-loop and puzzle-box mysteries ranked by timeline craft and payoff.
+- [10 Best Crime & Detective Mystery Movies Like Prisoners & Zodiac (2026)](https://watchpulse.online/guide-best-crime-and-detective-mystery-movies-like-prisoners-zodiac-2026): Slow-burn procedural thrillers ranked by clue craft and tension.
+- [10 Best Comfort TV Shows to Rewatch When Stressed (2026)](https://watchpulse.online/guide-best-comfort-tv-shows-to-rewatch-when-stressed-2026): Low-stakes, warm comfort series sorted by episode length and vibe.
+- [8 Gripping Survival & Isolation Movies (Ranked From Uplifting to Harrowing)](https://watchpulse.online/guide-best-survival-and-isolation-movies-to-watch-2026): Eight survival films ordered on an emotional intensity spectrum from The Martian to Society of the Snow.
+- [8 Based-on-a-True-Story Movies That Play Like Thrillers (2026)](https://watchpulse.online/guide-best-based-on-a-true-story-movies-worth-watching-2026): Fast-paced real-life dramas with Fact vs. Hollywood License notes.
 
 ## Platform Comparisons & Critical Reviews
 

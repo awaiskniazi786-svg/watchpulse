@@ -44,6 +44,6 @@
 
 ## Editorial & Attribution
 
-- [About WatchPulse Editorial](https://watchpulse.online/about): Editorial mission, Alex Mercer (Lead Editor), and open-data attribution (TVmaze CC BY-SA, Wikipedia CC BY-SA, Wikidata CC0).
+- [About WatchPulse Editorial](https://watchpulse.online/about): Editorial mission, Awais K (founder & editor), and open-data attribution (TVmaze CC BY-SA, Wikipedia CC BY-SA, Wikidata CC0).
 - [Contact WatchPulse](https://watchpulse.online/contact): Editorial inquiries and data corrections.
 - [Privacy Policy](https://watchpulse.online/privacy) | [Terms of Service](https://watchpulse.online/terms)

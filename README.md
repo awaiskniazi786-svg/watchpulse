@@ -16,7 +16,7 @@ WatchPulse is not a streaming provider. It does not host or stream video, and it
 - Search TV series (TVmaze) and films (Wikipedia + Wikidata) from one search bar
 - Cast, director, runtime, genre and official reference links
 - Official YouTube trailers verified against studio and network channels
-- 27 original editorial guides and reviews curated by Alex Mercer and the WatchPulse Editorial Team
+- 27 original editorial guides and reviews written and edited by Awais K
 - Private watchlist with "watched" status (browser localStorage, no account needed)
 - Mobile-friendly layout
 
@@ -37,7 +37,7 @@ All streaming service names, studio names and trademarks (including Netflix, Ama
 
 ## Editorial Desk & Contact
 
-Curated and edited by **Alex Mercer** (Lead Editor) and the **WatchPulse Editorial & Engineering Team**.
+Written, edited and built by **Awais K** (founder of WatchPulse).
 
 - Editorial Desk: [watchpulse.online/about](https://watchpulse.online/about)
 - Contact: `contact@watchpulse.online` ([watchpulse.online/contact](https://watchpulse.online/contact))

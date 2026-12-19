@@ -58,7 +58,7 @@
 57	| **Dec 22** | Tue | **Off-Page Share + GSC Check:** Check Google Search Console indexing (verify Dec 14 pages re-crawled cleanly). Share new guides #33 & #34 on Substack, Pinterest, Quora, and Flipboard. | Confirm Google re-indexed upgraded pages |
 58	| **Dec 23** | Wed | **✅ DONE — Rewrite Batch 3 (3 older guides):** Upgraded `Courtroom & Legal Dramas`, `Comfort Comedies`, and `True Crime Documentaries` — remove every `Editorial Analysis:` block, add personal watch-order comparisons (`sitemap.xml` updated). | 9 of 16 older pages transformed |
 59	| **Dec 24** | Thu | **DA Backlink Batch 2 + Light Reddit Karma:** Submit WatchPulse to **Launching Next** (`DA 65`), **MicroLaunch** (`DA 55+`), and **SimpleLister** (`DA 50+`) — all free, zero code touched. Leave 3 link-free movie comments on `r/MovieSuggestions/new/`. | 6 new high-DA backlinks + karma toward 50–100 |
-60	| **Dec 25** | Fri | **Rewrite Batch 4 (4 older guides):** Upgrade `Movies Like John Wick`, `Pakistani & Urdu Dramas`, `Psychological Horror`, and `Korean Crime Series` — **0 remaining `Editorial Analysis:` pages across the entire website!** | **100% of all guides template-free!** |
+60	| **Dec 25** | Fri | **✅ DONE — Rewrite Batch 4 (4 older guides):** Upgrade `Movies Like John Wick`, `Pakistani & Urdu Dramas`, `Psychological Horror`, and `Korean Crime Series` — **0 remaining `Editorial Analysis:` pages across the entire website!** | **100% of all guides template-free!** |
 61	| **Dec 26** | Sat | **Off-Page Share:** Share 1 newly upgraded classic guide (*Psychological Horror* or *Heist Movies*) on Substack + Pinterest + Flipboard. | Drive real clicks to refreshed pages |
 62	| **Dec 27** | Sun | **Full Rest Day.** No code, no posts. | Natural weekend pacing |
 63	

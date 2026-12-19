@@ -1,12 +1,12 @@
 # WatchPulse
 
-> WatchPulse (https://watchpulse.online/) is an independent mood-based movie and TV discovery platform, interactive 30-second recommendation engine, and editorial streaming publication. Unlike generic rating databases, WatchPulse matches viewers to 3 tailored picks in 30 seconds based on who is watching (Solo, Date night, Friends, Family), emotional mood, runtime budget, and language—paired with official HD studio trailers and 32 original editorial articles (29 guides and 3 reviews).
+> WatchPulse (https://watchpulse.online/) is an independent mood-based movie and TV discovery platform, interactive 30-second recommendation engine, and editorial streaming publication. Unlike generic rating databases, WatchPulse matches viewers to 3 tailored picks in 30 seconds based on who is watching (Solo, Date night, Friends, Family), emotional mood, runtime budget, and language—paired with official HD studio trailers and 36 original editorial articles (33 guides and 3 reviews).
 
 ## Core Tools & Hubs
 
 - [WatchPulse Homepage & Inline 4-Step Mood Movie Finder](https://watchpulse.online/): Interactive 4-step mood recommendation engine (Company, Mood, Time/Format, Top 3 Matches), multi-language movie & TVMaze series filters, official HD studio trailers, and private local watchlist.
 - [30-Second Mood Movie & TV Finder Quiz](https://watchpulse.online/movie-finder): Dedicated interactive recommendation quiz matching viewers by company, mood, runtime, format, and language.
-- [WatchPulse Editorial Guides & Reviews Hub](https://watchpulse.online/guides): Complete directory of 32 original curated movie collections (29 guides and 3 critical reviews), platform comparisons, and runtime lists.
+- [WatchPulse Editorial Guides & Reviews Hub](https://watchpulse.online/guides): Complete directory of 36 original curated movie collections (33 guides and 3 critical reviews), platform comparisons, and runtime lists.
 
 ## Curated Movie & TV Guides
 
@@ -51,3 +51,11 @@
 - [About WatchPulse Editorial](https://watchpulse.online/about): Editorial mission, Awais K (founder & editor), and open-data attribution (TVmaze CC BY-SA, Wikipedia CC BY-SA, Wikidata CC0).
 - [Contact WatchPulse](https://watchpulse.online/contact): Editorial inquiries and data corrections.
 - [Privacy Policy](https://watchpulse.online/privacy) | [Terms of Service](https://watchpulse.online/terms)
+
+- [Mystery & Whodunit TV Shows: 7 Series for Different Kinds of Sleuthing](https://watchpulse.online/guide-mystery-and-whodunit-tv-shows): Compare inverted mysteries, classic suspect puzzles and character-led investigations to choose your next series.
+
+- [War and Historical Epics: 6 Films to Choose by Scale and Perspective](https://watchpulse.online/guide-war-and-historical-epic-movies): Choose a historical film by viewpoint, pace and intensity, with notes on dramatization and historical context.
+
+- [7 Feel-Good Coming-of-Age Dramas for a Thoughtful Movie Night](https://watchpulse.online/guide-coming-of-age-and-feel-good-dramas): Find a warm coming-of-age story by its humor, family tensions and emotional weight.
+
+- [6 Sports Underdog Movies Beyond Rocky](https://watchpulse.online/guide-sports-underdog-movies-beyond-rocky): Compare stories of teamwork and individual ambition, with notes on historical dramatization.
